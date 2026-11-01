@@ -17,13 +17,21 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
   const [align, setAlign] = useState<Align>(() => {
     return (localStorage.getItem("align") as Align) || "left"
   });
+  const [noteFontSize, setNoteFontSize] = useState<number>(() => {
+    const savedSize = Number(localStorage.getItem("noteFontSize"));
+    return Number.isInteger(savedSize) && savedSize >= 10 && savedSize <= 50
+      ? savedSize
+      : 16;
+  });
   
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
     document.documentElement.dataset.align = align; // ← add
     localStorage.setItem("align", align);           // ← add
-  }, [theme, align]);
+    document.documentElement.style.setProperty("--note-font-size", `${noteFontSize}px`);
+    localStorage.setItem("noteFontSize", String(noteFontSize));
+  }, [theme, align, noteFontSize]);
 
   const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -81,6 +89,24 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
           {label}
           </option>
         ))}
+        </select>
+      </section>
+
+      <section className="sidebar-section">
+        <h2>Note Font Size</h2>
+        <label htmlFor="note-font-size" className="visually-hidden">
+          Note Font Size
+        </label>
+        <select
+          id="note-font-size"
+          value={noteFontSize}
+          onChange={(e) => setNoteFontSize(Number(e.target.value))}
+        >
+          {Array.from({ length: 41 }, (_, index) => index + 10).map((size) => (
+            <option key={size} value={size}>
+              {size} px
+            </option>
+          ))}
         </select>
       </section>
 
