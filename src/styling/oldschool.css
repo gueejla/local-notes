@@ -69,3 +69,29 @@ select:focus {
   padding: 4px 0;
   cursor: pointer;
 }
+
+[data-density="compact"] .app {
+  padding: 8px;
+}
+
+[data-density="compact"] .note-list {
+  margin: 4px 0;
+}
+
+[data-density="compact"] .note-item {
+  padding: 6px 4px;
+}
+
+[data-density="compact"] .note-body {
+  margin: 4px 0;
+}
+
+[data-density="compact"] .note-header time {
+  margin-top: 0;
+}
+
+@media (max-width: 480px) {
+  [data-density="compact"] .app {
+    padding: 6px;
+  }
+}

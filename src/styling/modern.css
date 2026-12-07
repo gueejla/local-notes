@@ -49,7 +49,7 @@
   letter-spacing: 0.08em;
 }
 
-[data-ui-style="modern"] .appearance-toggle {
+[data-ui-style="modern"] .sidebar-setting-toggle {
   padding: 8px 10px;
   border-radius: 10px;
 }
@@ -83,6 +83,19 @@
   text-align: left;
 }
 
+[data-ui-style="modern"][data-density="compact"] .note-item {
+  margin: 4px 0;
+  padding: 8px;
+}
+
+[data-ui-style="modern"][data-density="compact"] .app {
+  padding: 12px 8px 8px;
+}
+
+[data-ui-style="modern"][data-density="compact"] .note-list {
+  margin: 4px 0;
+}
+
 [data-ui-style="modern"] .note-header time {
   font-size: 0.78rem;
 }
@@ -93,6 +106,17 @@
 
 [data-ui-style="modern"] .app-footer {
   opacity: 0.8;
+}
+
+@media (max-width: 480px) {
+  [data-ui-style="modern"][data-density="compact"] .note-item {
+    margin: 3px 0;
+    padding: 6px;
+  }
+
+  [data-ui-style="modern"][data-density="compact"] .app {
+    padding: 8px 6px 6px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

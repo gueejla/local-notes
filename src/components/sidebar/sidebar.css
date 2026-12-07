@@ -47,7 +47,7 @@
   width: 100%;
 }
 
-.appearance-toggle {
+.sidebar-setting-toggle {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -78,12 +78,12 @@
   transition: transform 0.18s ease, background-color 0.18s ease;
 }
 
-.appearance-toggle[aria-checked="true"] .appearance-toggle-track {
+.sidebar-setting-toggle[aria-checked="true"] .appearance-toggle-track {
   background: var(--accent);
   border-color: var(--accent);
 }
 
-.appearance-toggle[aria-checked="true"] .appearance-toggle-track > span {
+.sidebar-setting-toggle[aria-checked="true"] .appearance-toggle-track > span {
   background: var(--input-bg);
   transform: translateX(16px);
 }

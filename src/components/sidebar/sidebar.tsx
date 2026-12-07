@@ -19,6 +19,9 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
   const [uiStyle, setUiStyle] = useState<UiStyle>(() =>
     localStorage.getItem("uiStyle") === "modern" ? "modern" : "classic",
   );
+  const [compactDisplay, setCompactDisplay] = useState(
+    () => localStorage.getItem("compactDisplay") === "true",
+  );
   const [align, setAlign] = useState<Align>(() => {
     return (localStorage.getItem("align") as Align) || "left"
   });
@@ -34,11 +37,13 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
     localStorage.setItem("theme", theme);
     document.documentElement.dataset.uiStyle = uiStyle;
     localStorage.setItem("uiStyle", uiStyle);
+    document.documentElement.dataset.density = compactDisplay ? "compact" : "comfortable";
+    localStorage.setItem("compactDisplay", String(compactDisplay));
     document.documentElement.dataset.align = align; // ← add
     localStorage.setItem("align", align);           // ← add
     document.documentElement.style.setProperty("--note-font-size", `${noteFontSize}px`);
     localStorage.setItem("noteFontSize", String(noteFontSize));
-  }, [theme, uiStyle, align, noteFontSize]);
+  }, [theme, uiStyle, compactDisplay, align, noteFontSize]);
 
   const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -85,7 +90,7 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
         <h2>Appearance</h2>
         <button
           type="button"
-          className="appearance-toggle"
+          className="sidebar-setting-toggle"
           role="switch"
           aria-checked={uiStyle === "modern"}
           onClick={() =>
@@ -93,6 +98,19 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
           }
         >
           <span>Modern UI</span>
+          <span className="appearance-toggle-track" aria-hidden="true">
+            <span />
+          </span>
+        </button>
+        <br/>
+        <button
+          type="button"
+          className="sidebar-setting-toggle"
+          role="switch"
+          aria-checked={compactDisplay}
+          onClick={() => setCompactDisplay((isCompact) => !isCompact)}
+        >
+          <span>Compact spacing</span>
           <span className="appearance-toggle-track" aria-hidden="true">
             <span />
           </span>
