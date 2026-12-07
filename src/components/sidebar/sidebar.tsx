@@ -10,10 +10,15 @@ type Props = {
   refresh: () => void;
 };
 
-export function Sidebar({ sidebarOpen, refresh }: Props) {  
+type UiStyle = "classic" | "modern";
+
+export function Sidebar({ sidebarOpen, refresh }: Props) {
   const [theme, setTheme] = useState<Theme>(() => {
     return (localStorage.getItem("theme") as Theme) || "light";
   });
+  const [uiStyle, setUiStyle] = useState<UiStyle>(() =>
+    localStorage.getItem("uiStyle") === "modern" ? "modern" : "classic",
+  );
   const [align, setAlign] = useState<Align>(() => {
     return (localStorage.getItem("align") as Align) || "left"
   });
@@ -23,15 +28,17 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
       ? savedSize
       : 16;
   });
-  
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
+    document.documentElement.dataset.uiStyle = uiStyle;
+    localStorage.setItem("uiStyle", uiStyle);
     document.documentElement.dataset.align = align; // ← add
     localStorage.setItem("align", align);           // ← add
     document.documentElement.style.setProperty("--note-font-size", `${noteFontSize}px`);
     localStorage.setItem("noteFontSize", String(noteFontSize));
-  }, [theme, align, noteFontSize]);
+  }, [theme, uiStyle, align, noteFontSize]);
 
   const onImport = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -72,6 +79,24 @@ export function Sidebar({ sidebarOpen, refresh }: Props) {
           </option>
         ))}
         </select>
+      </section>
+
+      <section className="sidebar-section">
+        <h2>Appearance</h2>
+        <button
+          type="button"
+          className="appearance-toggle"
+          role="switch"
+          aria-checked={uiStyle === "modern"}
+          onClick={() =>
+            setUiStyle((style) => (style === "modern" ? "classic" : "modern"))
+          }
+        >
+          <span>Modern UI</span>
+          <span className="appearance-toggle-track" aria-hidden="true">
+            <span />
+          </span>
+        </button>
       </section>
 
       <section className="sidebar-section">

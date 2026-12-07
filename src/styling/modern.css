@@ -1,0 +1,107 @@
+[data-ui-style="modern"] {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+[data-ui-style="modern"] input,
+[data-ui-style="modern"] textarea,
+[data-ui-style="modern"] button,
+[data-ui-style="modern"] select {
+  border-radius: 10px;
+  padding: 9px 12px;
+  transition:
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+[data-ui-style="modern"] input:focus-visible,
+[data-ui-style="modern"] textarea:focus-visible,
+[data-ui-style="modern"] button:focus-visible,
+[data-ui-style="modern"] select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-ui-style="modern"] button {
+  cursor: pointer;
+}
+
+[data-ui-style="modern"] button:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+
+[data-ui-style="modern"] .sidebar-toggle {
+  border-radius: 12px;
+}
+
+[data-ui-style="modern"] .sidebar {
+  background: var(--input-bg);
+}
+
+[data-ui-style="modern"] .sidebar-section {
+  margin-bottom: 24px;
+}
+
+[data-ui-style="modern"] .sidebar-section h2 {
+  letter-spacing: 0.08em;
+}
+
+[data-ui-style="modern"] .appearance-toggle {
+  padding: 8px 10px;
+  border-radius: 10px;
+}
+
+[data-ui-style="modern"] .app {
+  max-width: 720px;
+  padding-top: 40px;
+}
+
+[data-ui-style="modern"] .app h1 {
+  letter-spacing: -0.045em;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+}
+
+[data-ui-style="modern"] .title-input,
+[data-ui-style="modern"] .body-input {
+  box-sizing: border-box;
+  padding: 12px 14px;
+}
+
+[data-ui-style="modern"] .body-input {
+  border-radius: 12px;
+}
+
+[data-ui-style="modern"] .note-item {
+  margin: 18px 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--input-bg) 88%, var(--bg));
+  text-align: left;
+}
+
+[data-ui-style="modern"] .note-header time {
+  font-size: 0.78rem;
+}
+
+[data-ui-style="modern"] .note-body {
+  line-height: 1.65;
+}
+
+[data-ui-style="modern"] .app-footer {
+  opacity: 0.8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-ui-style="modern"] input,
+  [data-ui-style="modern"] textarea,
+  [data-ui-style="modern"] button,
+  [data-ui-style="modern"] select,
+  .appearance-toggle-track,
+  .appearance-toggle-track > span {
+    transition: none;
+  }
+}

@@ -6,11 +6,12 @@ import { Organize } from "@/components/organize";
 import type { Note } from "@/models/note";
 import { Input } from "@/components/input";
 
-import '@/App.css';
 import '@/components/note/note.css';
 import '@/components/sidebar/sidebar.css';
 import '@/components/sidebar/colorThemes.css';
 import '@/components/input/input.css';
+import '@/styling/oldschool.css';
+import '@/styling/modern.css';
 
 export default function App() {
   const [notes, setNotes] = useState<Note[]>([]);
@@ -51,7 +52,7 @@ export default function App() {
       <main className="app">
         <h1>local notes</h1>
 
-        <Input 
+        <Input
           draft={draft}
           onSetDraft={setDraft}
           refresh={refresh}
